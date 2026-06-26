@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Metas Dropshipping V5 Ultimate</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:20px;font-family:Segoe UI,Arial,sans-serif;color:#fff;
+background:radial-gradient(circle at top,#1e1b4b,#020617 70%);
+}
+.container{max-width:1500px;margin:auto}
+h1{
+font-size:52px;margin:0;
+background:linear-gradient(90deg,#fff,#60a5fa,#d946ef);
+-webkit-background-clip:text;color:transparent;
+}
+.sub{color:#cbd5e1;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}
+.card{
+background:rgba(15,23,42,.85);
+border:1px solid rgba(99,102,241,.35);
+border-radius:22px;
+padding:18px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 25px rgba(168,85,247,.18);
+}
+.field{margin-bottom:12px}
+.input-wrap{display:flex;gap:8px}
+input,select{
+flex:1;padding:12px;border:none;border-radius:12px;
+background:#0f172a;color:white;
+}
+.tag{padding:12px;background:#1e293b;border-radius:12px}
+button{
+width:100%;padding:14px;border:none;border-radius:14px;
+background:linear-gradient(90deg,#d946ef,#2563eb);
+color:white;font-weight:bold;cursor:pointer;
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{
+padding:18px;border-radius:18px;
+background:rgba(255,255,255,.04);
+}
+.big{font-size:30px;font-weight:bold;margin-top:8px}
+.progress{
+height:18px;background:#111827;border-radius:999px;
+overflow:hidden;margin-top:10px
+}
+.bar{
+height:100%;width:0;
+background:linear-gradient(90deg,#ef4444,#facc15,#22c55e)
+}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:center}
+.highlight{background:rgba(59,130,246,.25)}
+.miniCards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini{padding:15px;border-radius:14px;background:rgba(255,255,255,.05);text-align:center}
+.badge{
+display:inline-block;padding:8px 14px;border-radius:12px;
+background:#166534
+}
+@media(max-width:1000px){
+.grid,.row,.stats,.miniCards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🚀 Metas Dropshipping</h1>
+<div class="sub">Calculadora Inteligente de Márgenes y Rentabilidad</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>📦 DATOS DEL PRODUCTO</h3><br>
+
+<div class="field">
+<label>💰 Costo proveedor</label>
+<div class="input-wrap">
+<input id="cost" type="number" value="34000">
+<div class="tag">COP</div>
+</div>
+</div>
+
+<div class="field">
+<label>🚚 Envío</label>
+<div class="input-wrap">
+<input id="ship" type="number" value="14000">
+<div class="tag">COP</div>
+</div>
+</div>
+
+<div class="field">
+<label>📊 Margen objetivo</label>
+<select id="margin">
+<option value="25">25%</option>
+<option value="30" selected>30%</option>
+<option value="35">35%</option>
+<option value="40">40%</option>
+<option value="50">50%</option>
+<option value="60">60%</option>
+</select>
+</div>
+
+<button onclick="calc()">🚀 Calcular Resultados</button>
+
+<br><br>
+<div id="recommend"></div>
+
+</div>
+
+<div>
+
+<div class="card">
+<div class="stats">
+<div class="stat"><div>🛒 Precio Venta</div><div id="price" class="big"></div></div>
+<div class="stat"><div>💵 Total Cliente</div><div id="total" class="big"></div></div>
+<div class="stat"><div>💰 Ganancia Neta</div><div id="profit" class="big"></div></div>
+<div class="stat"><div>📈 Margen</div><div id="mshow" class="big"></div></div>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3>Rentabilidad</h3>
+<div id="rentText">🟢 Excelente</div>
+<div class="progress">
+<div id="bar" class="bar"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="row">
+
+<div class="card">
+<h3>⚖️ COMPARADOR DE MÁRGENES</h3>
+<table>
+<thead><tr><th>Margen</th><th>Precio Venta</th><th>Ganancia</th></tr></thead>
+<tbody id="compare"></tbody>
+</table>
+</div>
+
+<div class="card">
+<h3>💸 SIMULADOR DE VENTAS</h3>
+<div class="miniCards">
+<div class="mini"><strong>10 ventas</strong><br><span id="v10"></span></div>
+<div class="mini"><strong>50 ventas</strong><br><span id="v50"></span></div>
+<div class="mini"><strong>100 ventas</strong><br><span id="v100"></span></div>
+</div>
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="card">
+<h3>💡 RECOMENDACIÓN AUTOMÁTICA</h3>
+<p id="recText"></p>
+</div>
+
+<div class="card">
+<h3>🚀 TIPS RÁPIDOS</h3>
+<p>✅ 30%-35% = Balance ideal</p>
+<p>✅ 40%-50% = Alta rentabilidad</p>
+<p>✅ 60% = Productos ganadores</p>
+</div>
+
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3>🕒 HISTORIAL</h3>
+<table>
+<thead><tr><th>Costo</th><th>Envío</th><th>Margen</th><th>Precio</th><th>Ganancia</th></tr></thead>
+<tbody id="history"></tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+function cop(n){
+return new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n)
+}
+
+function calc(){
+let c=+cost.value;
+let s=+ship.value;
+let m=+margin.value/100;
+
+let p=c/(1-m);
+let g=p-c;
+let t=p+s;
+
+price.innerText=cop(Math.round(p));
+total.innerText=cop(Math.round(t));
+profit.innerText=cop(Math.round(g));
+mshow.innerText=(m*100)+'%';
+
+let txt='';
+if(c<=20000) txt='Margen recomendado: 50% - 60%';
+else if(c<=50000) txt='Margen recomendado: 40% - 50%';
+else if(c<=100000) txt='Margen recomendado: 30% - 35%';
+else txt='Margen recomendado: 25% - 30%';
+
+recommend.innerHTML='<span class="badge">'+txt+'</span>';
+recText.innerText=txt;
+
+let level='🟢 Excelente';
+if(g<10000) level='🔴 Baja';
+else if(g<20000) level='🟡 Buena';
+
+rentText.innerText=level;
+bar.style.width=Math.min(100,(g/30000)*100)+'%';
+
+compare.innerHTML='';
+[25,30,35,40,50,60].forEach(v=>{
+let pp=c/(1-v/100);
+let gg=pp-c;
+compare.innerHTML+=`<tr class="${v==margin.value?'highlight':''}"><td>${v}%</td><td>${cop(Math.round(pp))}</td><td>${cop(Math.round(gg))}</td></tr>`;
+});
+
+v10.innerText=cop(Math.round(g*10));
+v50.innerText=cop(Math.round(g*50));
+v100.innerText=cop(Math.round(g*100));
+
+let h=JSON.parse(localStorage.getItem('metas_v5')||'[]');
+h.unshift([cop(c),cop(s),(m*100)+'%',cop(Math.round(p)),cop(Math.round(g))]);
+h=h.slice(0,10);
+localStorage.setItem('metas_v5',JSON.stringify(h));
+
+history.innerHTML=h.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+}
+
+calc();
+</script>
+</body>
+</html>
